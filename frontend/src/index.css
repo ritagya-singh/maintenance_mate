@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 17px; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  :focus-visible { outline: 3px solid #2F6FB3; outline-offset: 2px; border-radius: 6px; }
+}
+@layer components {
+  .card { @apply bg-white border border-line rounded-card p-5 sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-xl font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark disabled:opacity-60; }
+  .btn-quiet { @apply btn bg-white border border-line text-ink hover:bg-brand-tint; }
+  .h-page { @apply text-3xl sm:text-4xl font-bold tracking-tight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2
+pypdf>=4          # only needed to ingest .pdf manuals
+fonttools>=4      # lets pypdf read unusual PDF fonts
+# Optional semantic retrieval (RETRIEVER=embedding):
+# sentence-transformers
+# faiss-cpu

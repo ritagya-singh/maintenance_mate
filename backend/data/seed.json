@@ -1,0 +1,19 @@
+{
+  "_note": "SIMULATED sample data for demonstration. Statuses below are NOT live telemetry.",
+  "machines": [
+    {"id":"M-04","name":"Packing Line Motor","asset_id":"AST-0004","category":"Motors","location":"Packing Line 2","status":"attention","last_maintenance":"2026-09-02","manuals":["MAN-MOT-01"],
+     "open_issues":["Reported running hotter than usual on 20 Oct"],"work_orders":[{"id":"WO-1182","title":"Inspect cooling fan cover","state":"Open"}]},
+    {"id":"M-07","name":"Main Belt Conveyor","asset_id":"AST-0007","category":"Conveyors","location":"Dispatch Hall","status":"alert","last_maintenance":"2026-08-14","manuals":["MAN-CNV-02"],
+     "open_issues":["Stops several times per shift","Operator reports belt drifting left"],"work_orders":[{"id":"WO-1190","title":"Check idler rollers","state":"Open"}]},
+    {"id":"M-11","name":"Press Hydraulic Unit","asset_id":"AST-0011","category":"Hydraulics","location":"Press Shop","status":"attention","last_maintenance":"2026-09-25","manuals":["MAN-HYD-03"],
+     "open_issues":["Pressure reading lower than last week"],"work_orders":[]},
+    {"id":"M-02","name":"Cooling Pump Motor","asset_id":"AST-0002","category":"Motors","location":"Utilities Bay","status":"normal","last_maintenance":"2026-10-05","manuals":["MAN-MOT-01"],
+     "open_issues":[],"work_orders":[]}
+  ],
+  "incidents": [
+    {"id":"INC-2031","machine_id":"M-04","date":"2026-03-11","title":"Motor overheating after dusty week","summary":"Casing temperature rose. Fan cover found packed with dust. Cleaned cover and fins, temperature returned to normal.","resolution":"Cleaned cooling fins and fan cover","manual_id":"MAN-MOT-01"},
+    {"id":"INC-1977","machine_id":"M-02","date":"2025-12-02","title":"Vibration and rumbling noise at pump motor","summary":"Rumbling noise with vibration. Drive-end bearing found worn. Bearing replaced and alignment rechecked.","resolution":"Replaced drive-end bearing","manual_id":"MAN-MOT-01"},
+    {"id":"INC-2044","machine_id":"M-07","date":"2026-05-19","title":"Conveyor kept tripping","summary":"Repeated overload trips. Two idler rollers seized. Rollers replaced, trips stopped.","resolution":"Replaced two seized idler rollers","manual_id":"MAN-CNV-02"},
+    {"id":"INC-2058","machine_id":"M-11","date":"2026-06-30","title":"Low hydraulic pressure","summary":"Pressure dropped. Return filter indicator in red. Filter replaced and fluid topped up, pressure recovered.","resolution":"Replaced filter and topped up fluid","manual_id":"MAN-HYD-03"}
+  ]
+}

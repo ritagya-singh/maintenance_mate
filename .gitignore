@@ -1,0 +1,11 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+backend/data/maintenance.db
+backend/.env
+.env
+backend/data/manuals/*.pdf
+backend/eval_results.csv
+backend/eval_questions.csv

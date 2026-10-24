@@ -1,0 +1,8 @@
+question,expect,doc,pages
+The motor is overheating and vibrating,answer,MAN-MOT-01,"2,3"
+How do I check shaft alignment with a dial indicator,answer,MAN-MOT-01,3
+The conveyor belt keeps stopping,answer,MAN-CNV-02,2
+Belt is running off to one side,answer,MAN-CNV-02,3
+Hydraulic pressure is lower than normal,answer,MAN-HYD-03,2
+What is the best recipe for chocolate cake,refuse,,
+How do I replace the turbocharger on a diesel truck,refuse,,
