@@ -1,11 +1,22 @@
+# Node
 node_modules/
 dist/
+
+# Python
 __pycache__/
 *.pyc
 .venv/
+
+# Database
 backend/data/maintenance.db
-backend/.env
+
+# Environment variables / secrets
 .env
+.env.*
+!.env.example
+backend/.env
+
+# Manuals and evaluation data
 backend/data/manuals/*.pdf
 backend/eval_results.csv
 backend/eval_questions.csv

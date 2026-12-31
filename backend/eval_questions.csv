@@ -1,0 +1,43 @@
+question,expect,doc,pages
+The motor is overheating and vibrating,answer,MAN-MOT-01,"2,3"
+How do I check shaft alignment with a dial indicator,answer,MAN-MOT-01,3
+The conveyor belt keeps stopping,answer,MAN-CNV-02,2
+Belt is running off to one side,answer,MAN-CNV-02,3
+Hydraulic pressure is lower than normal,answer,MAN-HYD-03,2
+What is the best recipe for chocolate cake,refuse,,
+How do I replace the turbocharger on a diesel truck,refuse,,
+How do I check a motor for overheating,answer,induction,"39,45"
+What can cause excessive vibration in an induction motor,answer,induction,"39,45"
+What maintenance checks should be performed on an induction motor,answer,induction,"39,45"
+How should I inspect a motor before operation,answer,induction,"39,45"
+What should I check if an induction motor makes unusual noise,answer,induction,"39,45"
+How do I identify possible motor alignment problems,answer,induction,"39,45"
+What should I inspect if a motor does not operate correctly,answer,induction,"39,45"
+How can I check the alignment between a motor and driven equipment,answer,weg,32
+What is the purpose of checking eccentricity with dial gauges,answer,weg,32
+What should I inspect during motor installation,answer,weg,32
+How do I identify mechanical problems during motor installation,answer,weg,32
+What should I check if a pump runs but produces low pressure,answer,10-001-247,27
+What can cause a pump to deliver insufficient pressure,answer,10-001-247,27
+How do I troubleshoot a blocked pump discharge line,answer,10-001-247,27
+What should I check if the pump suction line has excessive friction loss,answer,10-001-247,27
+What can cause a pump impeller to become bound or worn,answer,10-001-247,27
+What should I check if the pump station is not operating as expected,answer,10-001-247,18
+What checks should be completed before operating a pump station,answer,10-001-247,18
+What can cause excessive vibration in a pump station,answer,10-001-247,27
+How can incorrect pump and pipe alignment affect operation,answer,10-001-247,27
+What should I check if the pump pressure reading appears incorrect,answer,10-001-247,28
+What problems can malfunctioning check valves cause in a pump station,answer,10-001-247,28
+What should I inspect if a pump station does not reach its required pressure,answer,10-001-247,27
+What maintenance checks are important for conveyor belts,answer,CONTITECH,1
+What can cause a conveyor belt to become damaged,answer,CONTITECH,1
+How should a conveyor belt be inspected before operation,answer,CONTITECH,1
+What safety precautions should be followed when maintaining a conveyor belt,answer,CONTITECH,1
+What should I check if a conveyor belt is not running correctly,answer,CONTITECH,1
+How can I troubleshoot conveyor belt tracking problems,answer,CONTITECH,1
+What should be checked during conveyor belt installation,answer,CONTITECH,1
+Explain how to bake a chocolate cake,refuse,,
+Who is going to win the next cricket World Cup,refuse,,
+Write a romantic poem for me,refuse,,
+What are the best tourist places in Paris,refuse,,
+Can you help me solve a Sudoku puzzle,refuse,,
