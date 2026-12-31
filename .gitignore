@@ -20,3 +20,10 @@ backend/.env
 backend/data/manuals/*.pdf
 backend/eval_results.csv
 backend/eval_questions.csv
+
+frontend/nodemodules/
+.venv/
+backend/.venv/
+pycache_/
+*.pyc
+backend/data/maintenance.db
