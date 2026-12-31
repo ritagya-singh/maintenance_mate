@@ -1,9 +1,12 @@
 import json
+import os
 import sqlite3
 import time
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "data" / "maintenance.db"
+# MM_DB lets a test run, or a second copy of the service, keep the database somewhere
+# else instead of next to the seed data.
+DB_PATH = Path(os.getenv("MM_DB", str(Path(__file__).resolve().parent.parent / "data" / "maintenance.db")))
 SEED = Path(__file__).resolve().parent.parent / "data" / "seed.json"
 
 SCHEMA = """

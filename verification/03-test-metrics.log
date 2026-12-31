@@ -1,0 +1,21 @@
+ok   recall@3 of [1,2,None,4]: got 0.5, want 0.5
+ok   recall@5 of [1,2,None,4]: got 0.75, want 0.75
+ok   recall@1 of all misses: got 0.0, want 0.0
+ok   mrr of [1,2]: got 0.75, want 0.75
+ok   mrr of [1,None]: got 0.5, want 0.5
+ok   auroc perfect: got 1.0, want 1.0
+ok   auroc reversed: got 0.0, want 0.0
+ok   auroc all tied: got 0.5, want 0.5
+ok   auroc one positive between two negatives: got 0.5, want 0.5
+ok   auroc two positives below one negative: got 0.0, want 0.0
+ok   risk_coverage coverage: got [np.float64(0.25), np.float64(0.5), np.float64(0.75), np.float64(1.0)], want [0.25, 0.5, 0.75, 1.0]
+ok   risk_coverage risk: got [np.float64(0.0), np.float64(0.0), np.float64(0.3333), np.float64(0.5)], want [0.0, 0.0, 0.3333, 0.5]
+ok   aurc: got 0.20833333333333331, want 0.20833333333333331
+ok   threshold_at_coverage 0.5: got 2.0, want 2.0
+ok   threshold_at_risk 0.0: got 2.0, want 2.0
+ok   threshold_at_risk unreachable: got inf, want inf
+ok   tied scores give two points: got 2, want 2
+ok   tied pair risk: got 0.5, want 0.5
+
+all checks passed
+exit: 0

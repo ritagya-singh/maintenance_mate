@@ -1,0 +1,29 @@
+== GET /api/health
+{
+    "ok": true,
+    "retriever": "bm25",
+    "documents": 3,
+    "chunks": 59,
+    "llm": "none (retrieval-only)",
+    "threshold": 2.2,
+    "coverage_gate": 0.5,
+    "manuals_dir": "/tmp/verify3/maintenance_mate/backend/eval/fixtures/manuals",
+    "load_warnings": [],
+    "log": "/tmp/verify3/maintenance_mate/backend/logs/retrieval.jsonl"
+}
+== GET /api/search?q=compressor will not unload
+{'status': 'retrieved', 'reason_code': 'retrieval_ok'}
+threshold 2.2
+  MAN-CMP-01-p8-18 cause 6.5365
+  MAN-CMP-01-p8-19 check 5.2358
+  MAN-CMP-01-p2-5 safety 2.9368
+== GET /api/search?q=chocolate cake (refusal)
+{'status': 'no_evidence', 'reason_code': 'no_hits'}
+== POST /api/ask (answered)
+{'status': 'answered', 'reason_code': 'answered', 'trace_id': 'b7719f851c34'}
+causes 5 checks 14 safety 6 sources 9
+== POST /api/ask (refused)
+no_evidence no_hits | The retriever found no passage containing any word of the question. Rephrase with the machine or component name as the manual uses it.
+== decision log
+{"ts":"2026-12-31T21:04:08.212+00:00","request_id":"b7719f851c34","source":"ask","question":"compressor will not unload when the receiver is full","machine_id":null,"retriever":"bm25","threshold":2.2,"coverage_gate":0.5,"top_score":10.2631,"n_hits":10,"hits":[{"chunk_id":"MAN-CMP-01-p8-19","doc_id":"MAN-CMP-01","page":8,"kind":"check","score":10.2631},{"chunk_id":"MAN-CMP-01-p8-18","doc_id":"MAN-CMP-01","page":8,"kind":"cause","score":5.5365},{"chunk_id":"MAN-CMP-01-p1-0","doc_id":"MAN-CMP-01","page":1,"kind":"safety","score":4.885},{"chunk_id":"MAN-CMP-01-p1-2","doc_id":"MAN-CMP-01","page":1,"kind":"escalate","score":4.8741},{"chunk_id":"MAN-CMP-01-p1-1","doc_id":"MAN-CMP-01","page":1,"kind":"check","score":4.5127},{"chunk_id":"MAN-CMP-01-p4-10","doc_id":"MAN-CMP-01","page":4,"kind":"check","score":4.1959},{"chunk_id":"MAN-GBX-03-p2-3","doc_id":"MAN-GBX-03","page":2,"kind":"cause","score":3.4061},{"chunk_id":"MAN-CMP-01-p4-9","doc_id":"MAN-CMP-01","page":4,"kind":"cause","score":3.2554},{"chunk_id":"MAN-CMP-01-p7-16","doc_id":"MAN-CMP-01","page":7,"kind":"check","score":3.2339},{"chunk_id":"MAN-CMP-01-p2-3","doc_id":"MAN-CMP-01","page":2,"kind":"check","score":3.1311}],"decision":"answered","reason_code":"answered","answer_items":{"causes":5,"checks":14,"passages":0,"safety":6},"latency_ms":4.4}
+{"ts":"2026-12-31T21:04:08.227+00:00","request_id":"b57084456c12","source":"ask","question":"what is the best recipe for chocolate cake","machine_id":null,"retriever":"bm25","threshold":2.2,"coverage_gate":0.5,"top_score":null,"n_hits":0,"hits":[],"decision":"no_evidence","reason_code":"no_hits","answer_items":{"causes":0,"checks":0,"passages":0,"safety":0},"latency_ms":3.8}

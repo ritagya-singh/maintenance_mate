@@ -1,7 +1,14 @@
 """Retrievers. Both expose: search(query, k) -> list[(Chunk, score)].
 
-BM25Retriever      : default. No downloads, works offline.
+BM25Retriever      : default. No downloads, works offline. BM25 plus a query-coverage
+                     bonus; the bonus can be switched off so the evaluation can compare
+                     the deployed scorer with plain BM25.
 EmbeddingRetriever : sentence-transformers + FAISS. Enable with RETRIEVER=embedding.
+
+Dense retrieval is an alternative path, not the main one: the default stays lexical
+because it needs no model download and no GPU, and eval/run_eval.py reports what the
+dense and hybrid baselines actually buy on your own corpus before you switch.
+The abstention threshold per retriever lives in config.json, not here.
 """
 from __future__ import annotations
 import math
@@ -61,9 +68,13 @@ def coverage(query: str, text: str) -> float:
 class BM25Retriever:
     name = "bm25"
 
-    def __init__(self, chunks: list[Chunk], k1: float = 1.4, b: float = 0.75):
+    def __init__(self, chunks: list[Chunk], k1: float = 1.4, b: float = 0.75,
+                 use_coverage_bonus: bool = True):
         self.chunks = chunks
         self.k1, self.b = k1, b
+        # use_coverage_bonus=False gives plain BM25, which eval/baselines.py uses as a
+        # baseline so the deployed scorer can be compared with the plain one.
+        self.use_coverage_bonus = use_coverage_bonus
         self.docs = [tokenize(c.text + " " + c.doc_title) for c in chunks]
         self.avgdl = sum(len(d) for d in self.docs) / max(len(self.docs), 1)
         df: Counter = Counter()
@@ -95,7 +106,7 @@ class BM25Retriever:
                     )
 
             # Give a small bonus when a passage covers more query terms.
-            coverage_score = coverage(query, self.chunks[i].text)
+            coverage_score = coverage(query, self.chunks[i].text) if self.use_coverage_bonus else 0.0
             final_score = bm25_score + 2.0 * coverage_score
 
             if final_score > 0:
@@ -130,6 +141,8 @@ class EmbeddingRetriever:
 
 
 def build_retriever(chunks: list[Chunk]):
-    if os.getenv("RETRIEVER", "bm25").lower() == "embedding":
+    """Build the retriever named in config (RETRIEVER overrides config.json)."""
+    from . import config          # local import keeps this module import-light
+    if config.retriever_name().lower() == "embedding":
         return EmbeddingRetriever(chunks)
     return BM25Retriever(chunks)

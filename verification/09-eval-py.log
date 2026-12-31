@@ -1,0 +1,15 @@
+
+Retriever: bm25 | documents: 3 | questions: 6 | threshold: 2.2
+
+Hit@1        75% (3/4)
+Hit@3        75% (3/4)
+Hit@5        100% (4/4)
+Accepted     75% (3/4)  (answer questions the app did not refuse)
+Refused OK   100% (2/2)  (off-topic questions correctly refused)
+
+Misses (1):
+  - [answer] Gearbox is whining louder than usual
+      rank=5 decision=no_evidence reason=below_threshold top3: MAN-GBX-03 p1 | MAN-GBX-03 p1 | MAN-GBX-03 p7
+
+Full results saved to eval_results.csv
+exit: 0

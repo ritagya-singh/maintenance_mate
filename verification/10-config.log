@@ -1,0 +1,7 @@
+config file: /tmp/verify3/maintenance_mate/backend/config.json (found)
+manuals_dir: /tmp/verify3/maintenance_mate/backend/data/manuals
+retriever:   bm25  top_k: 10  coverage_gate: 0.5
+thresholds:  {'bm25': 2.2, 'mm_bm25': 2.2, 'embedding': 0.3, 'dense': 0.3, 'hybrid': 0.02}
+answer:      weak_match_ratio 0.4  strong_match_factor 1.6
+log:         /tmp/verify3/maintenance_mate/backend/logs/retrieval.jsonl (enabled: True)
+override threshold: 4.5

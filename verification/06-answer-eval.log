@@ -1,0 +1,20 @@
+documents 3 | chunks 59 | questions 38 (25 answer, 13 refuse)
+system mm_bm25 | threshold 2.2 | coverage gate 0.5 | judge overlap
+
+answer accuracy      92%  (right page + every claim traceable, over 25 answer rows)
+page correct         92%
+citation support     100%  (1315/1315 items traceable, 0 unsupported)
+covers gold page     92%  (mean evidence recall 0.830)
+refusal rate         92%  (13 unanswerable rows)
+overclaim rate       8%  (answered anyway)
+refused answerable   2
+
+Answer rows that were not correct (2):
+  - Seal is dripping product onto the floor
+      status=no_evidence reason=low_query_coverage page_correct=False cited: -
+  - Gearbox is whining louder than usual
+      status=no_evidence reason=below_threshold page_correct=False cited: -
+
+wrote answer_results.csv
+wrote answer_per_question.csv
+exit: 0

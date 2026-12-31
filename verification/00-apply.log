@@ -1,0 +1,57 @@
+package: /tmp/deliver/maintenance-mate-fixes-r2
+target:  /tmp/verify3/maintenance_mate
+
+files that will be replaced or added:
+  .gitignore
+  README.md
+  UPGRADE.md
+  backend/app/answer.py
+  backend/app/config.py
+  backend/app/db.py
+  backend/app/docs.py
+  backend/app/main.py
+  backend/app/retrieval.py
+  backend/app/trace.py
+  backend/config.json
+  backend/conftest.py
+  backend/data/manuals/MAN-CMP-01.md
+  backend/data/manuals/MAN-GBX-03.md
+  backend/data/manuals/MAN-PMP-02.md
+  backend/data/manuals/README.md
+  backend/data/seed.json
+  backend/eval.py
+  backend/eval/answer_eval.py
+  backend/eval/answer_metrics.py
+  backend/eval/baselines.py
+  backend/eval/error_analysis.py
+  backend/eval/fixtures/labels.csv
+  backend/eval/fixtures/labels.example10.csv
+  backend/eval/fixtures/manuals/MAN-CMP-01.md
+  backend/eval/fixtures/manuals/MAN-GBX-03.md
+  backend/eval/fixtures/manuals/MAN-PMP-02.md
+  backend/eval/fixtures/questions.demo.csv
+  backend/eval/labels.csv
+  backend/eval/make_label_set.py
+  backend/eval/metrics.py
+  backend/eval/pdf_parity.py
+  backend/eval/run_eval.py
+  backend/eval/test_metrics.py
+  backend/eval_questions.example.csv
+  backend/requirements-dev.txt
+  backend/requirements-eval.txt
+  backend/requirements.txt
+  backend/tests/conftest.py
+  backend/tests/test_answer.py
+  backend/tests/test_answer_metrics.py
+  backend/tests/test_api.py
+  backend/tests/test_config.py
+  backend/tests/test_docs.py
+  backend/tests/test_error_analysis.py
+  backend/tests/test_eval_metrics.py
+  backend/tests/test_trace.py
+
+done. next:
+  cd /tmp/verify3/maintenance_mate/backend
+  python -m pip install -r requirements.txt -r requirements-dev.txt -r requirements-eval.txt
+  python -m pytest -q
+  python eval/run_eval.py --docs data/manuals --labels eval/labels.csv

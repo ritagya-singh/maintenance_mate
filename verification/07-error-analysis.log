@@ -1,0 +1,136 @@
+
+bm25: 38 questions, 28 correct, 10 misses
+  category                 count  fix
+  hit                         28  -
+  answered_unanswerable        1  threshold or ranking (it answered what it could not know)
+  refused_but_answerable       2  threshold
+  same_manual_wrong_page       4  chunking
+  cross_manual_confusion       2  ranking
+  lexical_gap                  1  retrieval (synonyms, or dense/hybrid)
+
+  examples: answered_unanswerable
+    - What tyre pressure should a forklift run at
+        rank=- score=3.0021 decision=partial reason=partial
+        top3: MAN-CMP-01 p1 | MAN-GBX-03 p5 | MAN-GBX-03 p4
+
+  examples: refused_but_answerable
+    - Seal is dripping product onto the floor
+        rank=1 score=4.9929 decision=no_evidence reason=low_query_coverage
+        top3: MAN-PMP-02 p5 | MAN-PMP-02 p2 | MAN-PMP-02 p1
+    - What PPE do I need before draining hot product
+        rank=1 score=10.4713 decision=no_evidence reason=no_answerable_sections
+        top3: MAN-PMP-02 p1 | MAN-PMP-02 p5 | MAN-CMP-01 p1
+
+  examples: same_manual_wrong_page
+    - Compressor keeps running but the receiver pressure stays low
+        rank=4 score=9.1172 decision=answered reason=answered
+        top3: MAN-CMP-01 p1 | MAN-CMP-01 p8 | MAN-CMP-01 p2
+    - How do I clean the intercooler
+        rank=2 score=4.824 decision=answered reason=answered
+        top3: MAN-CMP-01 p3 | MAN-CMP-01 p7 | MAN-CMP-01 p3
+
+  examples: cross_manual_confusion
+    - What must I do before opening the crankcase cover
+        rank=3 score=6.899 decision=answered reason=answered
+        top3: MAN-GBX-03 p1 | MAN-GBX-03 p1 | MAN-CMP-01 p1
+    - What oil grade goes in the gearbox
+        rank=2 score=4.4607 decision=answered reason=answered
+        top3: MAN-GBX-03 p1 | MAN-GBX-03 p2 | MAN-CMP-01 p5
+
+  examples: lexical_gap
+    - Gearbox is whining louder than usual
+        rank=- score=3.5045 decision=no_evidence reason=low_query_coverage
+        top3: MAN-GBX-03 p1 | MAN-GBX-03 p1 | MAN-GBX-03 p7
+
+dense: 38 questions, 29 correct, 9 misses
+  category                 count  fix
+  hit                         29  -
+  answered_unanswerable        4  threshold or ranking (it answered what it could not know)
+  same_manual_wrong_page       1  chunking
+  cross_manual_confusion       4  ranking
+
+  examples: answered_unanswerable
+    - How do I replace the turbocharger on a diesel truck
+        rank=- score=0.3018 decision=partial reason=partial
+        top3: MAN-GBX-03 p7 | MAN-CMP-01 p8 | MAN-CMP-01 p5
+    - How do I calibrate a laboratory pH meter
+        rank=- score=0.3475 decision=partial reason=partial
+        top3: MAN-CMP-01 p2 | MAN-PMP-02 p4 | MAN-CMP-01 p1
+
+  examples: same_manual_wrong_page
+    - Compressor keeps running but the receiver pressure stays low
+        rank=4 score=0.5372 decision=answered reason=answered
+        top3: MAN-CMP-01 p8 | MAN-CMP-01 p1 | MAN-CMP-01 p8
+
+  examples: cross_manual_confusion
+    - Pump sounds like it is pumping gravel and the flow is erratic
+        rank=4 score=0.6164 decision=answered reason=answered
+        top3: MAN-PMP-02 p2 | MAN-PMP-02 p5 | MAN-PMP-02 p3
+    - What PPE do I need before draining hot product
+        rank=2 score=0.3852 decision=partial reason=partial
+        top3: MAN-GBX-03 p2 | MAN-PMP-02 p1 | MAN-CMP-01 p3
+
+hybrid: 38 questions, 24 correct, 14 misses
+  category                 count  fix
+  hit                         24  -
+  answered_unanswerable        9  threshold or ranking (it answered what it could not know)
+  same_manual_wrong_page       3  chunking
+  cross_manual_confusion       2  ranking
+
+  examples: answered_unanswerable
+    - How do I replace the turbocharger on a diesel truck
+        rank=- score=0.0323 decision=answered reason=answered
+        top3: MAN-CMP-01 p8 | MAN-CMP-01 p3 | MAN-CMP-01 p7
+    - What torque should I use on a Toyota Camry wheel nut
+        rank=- score=0.0303 decision=partial reason=partial
+        top3: MAN-PMP-02 p8 | MAN-CMP-01 p4 | MAN-PMP-02 p7
+
+  examples: same_manual_wrong_page
+    - Compressor keeps running but the receiver pressure stays low
+        rank=3 score=0.0325 decision=answered reason=answered
+        top3: MAN-CMP-01 p1 | MAN-CMP-01 p8 | MAN-CMP-01 p4
+    - How do I clean the intercooler
+        rank=2 score=0.0325 decision=answered reason=answered
+        top3: MAN-CMP-01 p3 | MAN-CMP-01 p7 | MAN-CMP-01 p5
+
+  examples: cross_manual_confusion
+    - Gearbox is whining louder than usual
+        rank=5 score=0.0311 decision=partial reason=partial
+        top3: MAN-GBX-03 p1 | MAN-GBX-03 p1 | MAN-GBX-03 p7
+    - What vibration level means I must stop the gearbox
+        rank=2 score=0.0315 decision=partial reason=partial
+        top3: MAN-GBX-03 p3 | MAN-GBX-03 p8 | MAN-GBX-03 p1
+
+mm_bm25: 38 questions, 31 correct, 7 misses
+  category                 count  fix
+  hit                         31  -
+  answered_unanswerable        1  threshold or ranking (it answered what it could not know)
+  refused_but_answerable       1  threshold
+  same_manual_wrong_page       1  chunking
+  cross_manual_confusion       4  ranking
+
+  examples: answered_unanswerable
+    - What tyre pressure should a forklift run at
+        rank=- score=4.6802 decision=answered reason=answered
+        top3: MAN-CMP-01 p2 | MAN-CMP-01 p1 | MAN-PMP-02 p3
+
+  examples: refused_but_answerable
+    - Seal is dripping product onto the floor
+        rank=1 score=6.0164 decision=no_evidence reason=low_query_coverage
+        top3: MAN-PMP-02 p5 | MAN-PMP-02 p1 | MAN-PMP-02 p2
+
+  examples: same_manual_wrong_page
+    - Compressor keeps running but the receiver pressure stays low
+        rank=4 score=9.6699 decision=answered reason=answered
+        top3: MAN-CMP-01 p1 | MAN-CMP-01 p2 | MAN-CMP-01 p2
+
+  examples: cross_manual_confusion
+    - Oil is being carried over into the air line
+        rank=3 score=6.9217 decision=answered reason=answered
+        top3: MAN-PMP-02 p6 | MAN-CMP-01 p3 | MAN-CMP-01 p5
+    - Gearbox is whining louder than usual
+        rank=5 score=2.1027 decision=no_evidence reason=below_threshold
+        top3: MAN-GBX-03 p1 | MAN-GBX-03 p1 | MAN-GBX-03 p7
+
+wrote error_analysis.csv
+exit: 0

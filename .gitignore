@@ -1,29 +1,20 @@
-# Node
 node_modules/
 dist/
-
-# Python
 __pycache__/
 *.pyc
 .venv/
-
-# Database
 backend/data/maintenance.db
-
-# Environment variables / secrets
-.env
-.env.*
-!.env.example
 backend/.env
-
-# Manuals and evaluation data
+.env
 backend/data/manuals/*.pdf
 backend/eval_results.csv
 backend/eval_questions.csv
-
-frontend/nodemodules/
-.venv/
-backend/.venv/
-pycache_/
-*.pyc
-backend/data/maintenance.db
+# evaluation output
+results.csv
+per_question.csv
+answer_results.csv
+answer_per_question.csv
+error_analysis.csv
+# retrieval-decision log
+logs/
+*.jsonl

@@ -1,0 +1,11 @@
+question,expect,doc,pages
+"Discharge air temperature is above 110 degrees, what should I check",answer,MAN-CMP-01,3
+Compressor does not unload when the receiver is full,answer,MAN-CMP-01,8
+Pump sounds like it is pumping gravel and the flow is erratic,answer,MAN-PMP-02,4
+"Bearing housing temperature is 85 degrees, is that acceptable",answer,MAN-PMP-02,6
+How do I check backlash on the gearbox,answer,MAN-GBX-03,7
+What oil grade goes in the gearbox,answer,MAN-GBX-03,2
+What tyre pressure should a forklift run at,refuse,,
+What is the price of a new 15 kW motor,refuse,,
+How do I calibrate a laboratory pH meter,refuse,,
+How do I reset the password on the plant wifi router,refuse,,

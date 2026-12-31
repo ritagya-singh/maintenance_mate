@@ -1,28 +1,36 @@
 """Measure retrieval on your own question list. No LLM is called, so it costs nothing and is repeatable.
 
+This is the original, single-file script. It still works, and it is the quickest check
+on a handful of questions. The fuller harness is in eval/ (baselines, abstention
+metrics, answer-level metrics, error analysis); run that when you want numbers for the
+README.
+
 Usage (from the backend folder, venv active):
     python eval.py eval_questions.csv
 
 CSV columns:  question,expect,doc,pages
   expect : answer  (the manuals contain the answer)  or  refuse  (they do not)
-  doc    : part of the document name or id, e.g. weg   (leave empty for refuse rows)
+  doc    : part of the document name or id, e.g. MAN-CMP-01   (leave empty for refuse rows)
   pages  : correct page(s), e.g. 32  or  32,33  or  32-34   (leave empty for refuse rows)
 
 Reports:
   Hit@1 / @3 / @5 : share of 'answer' questions where a correct doc+page is among the top 1/3/5 passages
   Accepted        : share of 'answer' questions the app would answer (not refuse)
   Refused OK      : share of 'refuse' questions the app correctly refuses
+
+The refusal threshold is the one in config.json (MIN_SCORE_BM25 overrides it), so this
+script and the service always agree about what counts as "no evidence".
 """
 import csv
-import os
 import sys
 from pathlib import Path
 
+from app import config
 from app.answer import build_answer
-from app.docs import load_documents
+from app.docs import ManualsError, load_documents
 from app.retrieval import build_retriever
 
-MANUALS = Path(os.getenv("MANUALS_DIR", Path(__file__).resolve().parent / "data" / "manuals"))
+MANUALS = config.manuals_dir()
 
 
 def parse_pages(text: str) -> set[int]:
@@ -70,18 +78,23 @@ def load_rows(path: str) -> list[dict]:
 
 
 def main(path: str):
-    docs = load_documents(MANUALS)
+    try:
+        docs = load_documents(MANUALS)
+    except ManualsError as exc:
+        sys.exit(str(exc))
     retriever = build_retriever([c for d in docs.values() for c in d.chunks])
     rows = load_rows(path)
     out, ans_rows, ref_rows = [], [], []
     for r in rows:
         q, expect = r["question"].strip(), r["expect"].strip().lower()
         hits = retriever.search(q, k=10)
-        status = build_answer(hits, docs, retriever.name, q)["status"]
+        answer = build_answer(hits, docs, retriever.name, q)
+        status = answer["status"]
         if expect == "refuse":
             ok = status == "no_evidence"
             ref_rows.append(ok)
-            out.append({"question": q, "expect": expect, "result": "PASS" if ok else "MISS", "rank": "", "decision": status,
+            out.append({"question": q, "expect": expect, "result": "PASS" if ok else "MISS", "rank": "",
+                        "decision": status, "reason_code": answer["reason_code"],
                         "top3": " | ".join(f"{c.doc_id} p{c.page}" for c, _ in hits[:3])})
             continue
         want_doc, want_pages = r["doc"].strip().lower(), parse_pages(r["pages"])
@@ -89,11 +102,13 @@ def main(path: str):
                      if want_doc in (c.doc_id + " " + c.doc_title).lower() and c.page in want_pages), None)
         ans_rows.append({"rank": rank, "accepted": status != "no_evidence"})
         out.append({"question": q, "expect": expect, "result": "PASS" if rank and rank <= 3 and status != "no_evidence" else "MISS",
-                    "rank": rank or "-", "decision": status, "top3": " | ".join(f"{c.doc_id} p{c.page}" for c, _ in hits[:3])})
+                    "rank": rank or "-", "decision": status, "reason_code": answer["reason_code"],
+                    "top3": " | ".join(f"{c.doc_id} p{c.page}" for c, _ in hits[:3])})
 
     def pct(n, d): return f"{100 * n / d:.0f}% ({n}/{d})" if d else "n/a"
     n = len(ans_rows)
-    print(f"\nRetriever: {retriever.name} | documents: {len(docs)} | questions: {len(rows)}\n")
+    print(f"\nRetriever: {retriever.name} | documents: {len(docs)} | questions: {len(rows)}"
+          f" | threshold: {config.min_score(retriever.name)}\n")
     for k in (1, 3, 5):
         print(f"Hit@{k}".ljust(12), pct(sum(1 for a in ans_rows if a["rank"] and a["rank"] <= k), n))
     print("Accepted".ljust(12), pct(sum(a["accepted"] for a in ans_rows), n), " (answer questions the app did not refuse)")
@@ -101,7 +116,8 @@ def main(path: str):
     misses = [o for o in out if o["result"] == "MISS"]
     print(f"Misses ({len(misses)}):" if misses else "No misses.")
     for m in misses:
-        print(f"  - [{m['expect']}] {m['question']}\n      rank={m['rank']} decision={m['decision']} top3: {m['top3']}")
+        print(f"  - [{m['expect']}] {m['question']}\n      rank={m['rank']} decision={m['decision']} "
+              f"reason={m['reason_code']} top3: {m['top3']}")
     with open("eval_results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader(); w.writerows(out)

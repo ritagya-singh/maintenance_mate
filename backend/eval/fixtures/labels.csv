@@ -1,0 +1,39 @@
+question,expect,doc,pages
+"Discharge air temperature is above 110 degrees, what should I check",answer,MAN-CMP-01,3
+"Compressor keeps running but the receiver pressure stays low",answer,MAN-CMP-01,4
+"Oil is being carried over into the air line",answer,MAN-CMP-01,5
+"There is a knocking noise from the crankcase",answer,MAN-CMP-01,6
+"How do I clean the intercooler",answer,MAN-CMP-01,7
+"Compressor does not unload when the receiver is full",answer,MAN-CMP-01,8
+"What oil pressure should the compressor run at",answer,MAN-CMP-01,2
+"What must I do before opening the crankcase cover",answer,MAN-CMP-01,1
+"Pump discharge pressure is lower than the nameplate head",answer,MAN-PMP-02,3
+"Pump sounds like it is pumping gravel and the flow is erratic",answer,MAN-PMP-02,4
+"Seal is dripping product onto the floor",answer,MAN-PMP-02,5
+"Bearing housing temperature is 85 degrees, is that acceptable",answer,MAN-PMP-02,6
+"Pump vibration is 6 mm/s, what do I do",answer,MAN-PMP-02,7
+"How do I check shaft alignment on the pump and motor",answer,MAN-PMP-02,2
+"What PPE do I need before draining hot product",answer,MAN-PMP-02,1
+"How do I check the coupling element for wear",answer,MAN-PMP-02,8
+"Gearbox oil sump temperature is 80 degrees",answer,MAN-GBX-03,3
+"Gearbox is whining louder than usual",answer,MAN-GBX-03,4
+"Oil is leaking from the output shaft seal",answer,MAN-GBX-03,5
+"Input shaft bearing is running hot and rumbling",answer,MAN-GBX-03,6
+"How do I check backlash on the gearbox",answer,MAN-GBX-03,7
+"What vibration level means I must stop the gearbox",answer,MAN-GBX-03,8
+"What oil grade goes in the gearbox",answer,MAN-GBX-03,2
+"Gearbox isolation procedure before maintenance",answer,MAN-GBX-03,1
+"How often should I take an oil sample from the gearbox",answer,MAN-GBX-03,2
+"What is the best recipe for chocolate cake",refuse,,
+"How do I replace the turbocharger on a diesel truck",refuse,,
+"What torque should I use on a Toyota Camry wheel nut",refuse,,
+"How do I calibrate a laboratory pH meter",refuse,,
+"What is the warranty period for a Bosch dishwasher",refuse,,
+"How do I reset the password on the plant wifi router",refuse,,
+"What tyre pressure should a forklift run at",refuse,,
+"What is the price of a new 15 kW motor",refuse,,
+"How do I install a solar inverter on a rooftop",refuse,,
+"What is the shelf life of epoxy resin adhesive",refuse,,
+"Which company manufactured this gearbox",refuse,,
+"How often should I change the filter in a residential air purifier",refuse,,
+"How do I dispose of used coolant from a CNC machine",refuse,,

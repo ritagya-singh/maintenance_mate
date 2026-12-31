@@ -1,0 +1,13 @@
+
+Maintenance Mate cannot start.
+
+No manuals found at /tmp/does-not-exist.
+Fix it one of these ways:
+  1. put your .md or .pdf manuals in /tmp/does-not-exist (create the folder if it is missing),
+  2. point MANUALS_DIR at the folder that already holds them:
+       MANUALS_DIR=/path/to/manuals uvicorn app.main:app
+  3. or start from the three synthetic sample manuals that ship with this repo:
+       cp eval/fixtures/manuals/*.md data/manuals/
+Each .md manual needs a '## Page N' heading per page; see backend/data/manuals/README.md for the format.
+
+exit: 1

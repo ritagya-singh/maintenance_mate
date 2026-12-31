@@ -1,0 +1,7 @@
+manual MAN-CMP-01.md
+  markdown: pages   8  chunks  20  typed  20  {'safety': 2, 'check': 8, 'escalate': 3, 'cause': 7}
+  pdf     : pages   8  chunks  20  typed  20  {'safety': 2, 'check': 8, 'escalate': 3, 'cause': 7}
+  same kind counts: True
+  page numbers preserved: True
+  verdict: identical chunking on a clean digital export
+exit: 0

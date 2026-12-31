@@ -1,0 +1,23 @@
+{
+  "manuals_dir": "data/manuals",
+  "retrieval": {
+    "retriever": "bm25",
+    "top_k": 10,
+    "coverage_gate": 0.5,
+    "min_score": {
+      "bm25": 2.2,
+      "mm_bm25": 2.2,
+      "embedding": 0.3,
+      "dense": 0.3,
+      "hybrid": 0.02
+    }
+  },
+  "answer": {
+    "weak_match_ratio": 0.4,
+    "strong_match_factor": 1.6
+  },
+  "logging": {
+    "enabled": true,
+    "path": "logs/retrieval.jsonl"
+  }
+}
