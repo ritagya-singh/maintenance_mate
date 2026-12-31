@@ -1,39 +1,151 @@
 question,expect,doc,pages
-"Discharge air temperature is above 110 degrees, what should I check",answer,MAN-CMP-01,3
-"Compressor keeps running but the receiver pressure stays low",answer,MAN-CMP-01,4
-"Oil is being carried over into the air line",answer,MAN-CMP-01,5
-"There is a knocking noise from the crankcase",answer,MAN-CMP-01,6
-"How do I clean the intercooler",answer,MAN-CMP-01,7
-"Compressor does not unload when the receiver is full",answer,MAN-CMP-01,8
-"What oil pressure should the compressor run at",answer,MAN-CMP-01,2
-"What must I do before opening the crankcase cover",answer,MAN-CMP-01,1
-"Pump discharge pressure is lower than the nameplate head",answer,MAN-PMP-02,3
-"Pump sounds like it is pumping gravel and the flow is erratic",answer,MAN-PMP-02,4
-"Seal is dripping product onto the floor",answer,MAN-PMP-02,5
-"Bearing housing temperature is 85 degrees, is that acceptable",answer,MAN-PMP-02,6
-"Pump vibration is 6 mm/s, what do I do",answer,MAN-PMP-02,7
-"How do I check shaft alignment on the pump and motor",answer,MAN-PMP-02,2
-"What PPE do I need before draining hot product",answer,MAN-PMP-02,1
-"How do I check the coupling element for wear",answer,MAN-PMP-02,8
-"Gearbox oil sump temperature is 80 degrees",answer,MAN-GBX-03,3
-"Gearbox is whining louder than usual",answer,MAN-GBX-03,4
-"Oil is leaking from the output shaft seal",answer,MAN-GBX-03,5
-"Input shaft bearing is running hot and rumbling",answer,MAN-GBX-03,6
-"How do I check backlash on the gearbox",answer,MAN-GBX-03,7
-"What vibration level means I must stop the gearbox",answer,MAN-GBX-03,8
-"What oil grade goes in the gearbox",answer,MAN-GBX-03,2
-"Gearbox isolation procedure before maintenance",answer,MAN-GBX-03,1
-"How often should I take an oil sample from the gearbox",answer,MAN-GBX-03,2
-"What is the best recipe for chocolate cake",refuse,,
-"How do I replace the turbocharger on a diesel truck",refuse,,
-"What torque should I use on a Toyota Camry wheel nut",refuse,,
-"How do I calibrate a laboratory pH meter",refuse,,
-"What is the warranty period for a Bosch dishwasher",refuse,,
-"How do I reset the password on the plant wifi router",refuse,,
-"What tyre pressure should a forklift run at",refuse,,
-"What is the price of a new 15 kW motor",refuse,,
-"How do I install a solar inverter on a rooftop",refuse,,
-"What is the shelf life of epoxy resin adhesive",refuse,,
-"Which company manufactured this gearbox",refuse,,
-"How often should I change the filter in a residential air purifier",refuse,,
-"How do I dispose of used coolant from a CNC machine",refuse,,
+where do i find the model and serial number on the pump station,answer,10-001-247,12
+whats the maximum discharge pressure the e-sv pumps can handle,answer,10-001-247,12
+what does sccr mean on the station nameplate,answer,10-001-247,13
+what is pump boost on the nameplate,answer,10-001-247,13
+how thick should the steel shims be when levelling the base,answer,10-001-247,15
+can i use an oil based cleaner on the baseplate before grouting,answer,10-001-247,16
+how long does the grout have to set before i tighten the foundation bolts,answer,10-001-247,16
+what temperature does the thermal relief valve open at,answer,10-001-247,18
+where should the low suction pressure switch be set,answer,10-001-247,18
+what air precharge should the storage tank have,answer,10-001-247,19
+how do i bypass the water level relay if i have no probes,answer,10-001-247,21
+all the pumps run backwards after start up what do i do,answer,10-001-247,21
+how do i set the system operating pressure,answer,10-001-247,22
+what should the forced destage timer and nfsd restart psi be set to,answer,10-001-247,22
+whats the maximum ambient temperature the station equipment can run in,answer,10-001-247,24
+how often should i turn the pump shaft by hand while its in storage,answer,10-001-247,11
+the station wont power up at all what do i check first,answer,10-001-247,25
+pumps are running but the pressure never reaches setpoint,answer,10-001-247,26
+station vibrates badly what causes that,answer,10-001-247,27
+station keeps cycling on and off with no demand,answer,10-001-247,"27,28"
+station never shuts down even with no water being used,answer,10-001-247,27
+how long is the commercial warranty on the pump station,answer,10-001-247,40
+how many days do i have to report a defect to keep the warranty,answer,10-001-247,40
+whats the code letter for a 15 hp pump in the product code,answer,10-001-247,29
+what does the eighth character of the e-sv product code tell me,answer,10-001-247,30
+what are the checks i do on the control panel every month,answer,10-001-247,23
+how should a belt roll be stored if i cant hang it on a shaft,answer,CONTITECH,4
+how often do i rotate a stored belt roll,answer,CONTITECH,4
+whats the ideal storage temperature for belt rolls,answer,CONTITECH,4
+outer wrap of the roll has gone hard and cracked can i still use it,answer,CONTITECH,4
+when pulling a belt onto the troughing idlers which way should it come off the roll,answer,CONTITECH,5
+what does reefing a belt mean and what do i watch out for,answer,CONTITECH,6
+where should i place the roll on a conveyor with a steep slope,answer,CONTITECH,7
+how far apart should the belt clamps be on a very long slope,answer,CONTITECH,7
+how far above running position do i tie off the take up before tensioning,answer,CONTITECH,9
+whats the initial take up position for a steel cord belt,answer,CONTITECH,10
+belt runs to one side only at one spot on the structure what causes it,answer,CONTITECH,28
+belt runs off the tail pulley how do i fix it,answer,CONTITECH,29
+belt keeps running off the head pulley,answer,CONTITECH,29
+belt slips when the conveyor starts,answer,CONTITECH,30
+belt seems to be stretching way too much after install,answer,CONTITECH,30
+top cover is getting gouged under the loading point,answer,CONTITECH,30
+top cover wearing evenly all the way round the belt,answer,CONTITECH,31
+pulley cover is wearing badly what causes it,answer,CONTITECH,31
+covers are hardening and cracking what do i do,answer,CONTITECH,32
+belt keeps breaking at the fasteners,answer,CONTITECH,32
+vulcanized splice is coming apart,answer,CONTITECH,32
+plies are separating on the belt,answer,CONTITECH,33
+carcass is fatigued at the idler junction,answer,CONTITECH,34
+cover has blisters with fines under them,answer,CONTITECH,34
+how much cable damage can i repair before the belt has to be respliced,answer,CONTITECH,35
+where is the rating plate on the motor and can i take it off,answer,INDUCTION,17
+how often do i have to turn the rotor while the motor sits in storage,answer,INDUCTION,29
+what torque do i tighten the transport locking device to for a 6220 bearing,answer,INDUCTION,29
+what do i spray in the sleeve bearings if the motor will be stored over two months,answer,INDUCTION,30
+whats the permissible parallel misalignment for a rigid flange coupling 100 to 250 mm,answer,INDUCTION,46
+what torque do i use for a pym trv18 vibration transducer,answer,INDUCTION,49
+when do i have to measure insulation resistance before starting,answer,INDUCTION,52
+is a commissioning report really needed,answer,INDUCTION,57
+bearing temperature suddenly climbing while running what do i do,answer,INDUCTION,59
+how long should the very first test start last,answer,INDUCTION,60
+newly installed motor do i have to grease the bearings straight after start,answer,INDUCTION,62
+how often should i check the machine in the first 200 hours of running,answer,INDUCTION,66
+when is the first level 1 maintenance due,answer,INDUCTION,71
+how long does a level 2 maintenance take,answer,INDUCTION,71
+if i grease the motor while it is stopped how much grease goes in first,answer,INDUCTION,82
+what test voltage do i use for stator winding insulation resistance,answer,INDUCTION,89
+insulation resistance readings have to be at what temperature to compare them,answer,INDUCTION,87
+bearing running hot what could be the cause,answer,INDUCTION,98
+winding temperature high what should i look at,answer,INDUCTION,101
+oil leaking from a sleeve bearing housing how do i reseal it,answer,INDUCTION,105
+how do i tell if a pt-100 detector has failed,answer,INDUCTION,110
+brushes are sparking on the slip rings what causes that,answer,INDUCTION,112
+what spare part packages does the manufacturer offer,answer,INDUCTION,117
+what do i need ready before i order a spare part,answer,INDUCTION,120
+what zone can an ex e motor go in,answer,INDUCTION,9
+the nameplate has an x after the certificate number what does that mean,answer,WEG,9
+what humidity and temperature should the motor be stored at,answer,WEG,21
+do i leave the space heaters on while the motor is in storage,answer,WEG,21
+how often do i turn the shaft on an oil mist motor in storage,answer,WEG,23
+what voltage do i use to megger a 415 v winding,answer,WEG,24
+how long after applying voltage do i read the insulation resistance,answer,WEG,24
+what insulation resistance reading is dangerous on a 415 v motor,answer,WEG,25
+which position should the drain hole be in,answer,WEG,26
+how deep should the mounting bolts go into the feet,answer,WEG,29
+can i run a sleeve bearing motor on a belt drive,answer,WEG,31
+how much leveling error is allowed between the base and the motor,answer,WEG,32
+whats the maximum eccentricity allowed on a dial gauge alignment,answer,WEG,32
+what do i set the overload relay to on a delta connected motor,answer,WEG,37
+how many leads do i need for a star delta start,answer,WEG,41
+can i run the motor above its rated frequency,answer,WEG,42
+which bearing gets isolated on an inverter driven motor at frame 315,answer,WEG,43
+whats the minimum switching frequency for the inverter,answer,WEG,43
+motor has been sitting installed for over two years what do i do with the bearings,answer,WEG,44
+how much space do i leave between the fan cover and the wall on a 160 frame,answer,WEG,45
+what ambient temperature and altitude is the motor rated for out of the box,answer,WEG,46
+how do i grease the bearings with the motor stopped,answer,WEG,52
+can i mix mobil polyrex em with another grease,answer,WEG,52
+what can i coat the joints with on an explosion proof motor,answer,WEG,54
+motor starts fine with no load but stalls once i put load on it,answer,WEG,57
+what is the torque setting for the cylinder head bolts on the standby diesel generator,refuse,,
+how do i set the ignition timing on the gas engine,refuse,,
+what oil goes in the hydraulic power pack on the press,refuse,,
+how much does a replacement mechanical seal cost for the 22sv pump,refuse,,
+whats the lead time on a new hydrovar drive,refuse,,
+can you give me the part number for the pressure transducer on the station,refuse,,
+what is the price of a 500 mm wide 3 ply conveyor belt per metre,refuse,,
+how do i rewind the stator on a burnt out 75 kw motor,refuse,,
+what is the flash point of the grease you recommend,refuse,,
+how do i weld a crack in a cast iron pump casing,refuse,,
+what welding electrode do i use for repairing the baseplate,refuse,,
+how do i program the plc to add a fourth pump to the station,refuse,,
+what are the modbus register addresses for the station controller,refuse,,
+how do i calibrate the flow meter on the discharge header,refuse,,
+how do i do a laser alignment on the turbine coupling,refuse,,
+what is the inspection interval for the boiler safety valve,refuse,,
+how do i test the fire pump every week,refuse,,
+what is the statutory inspection interval for a pressure vessel in india,refuse,,
+who is the authorised dealer for these pumps in jaipur,refuse,,
+what discount can i get on a full pump station,refuse,,
+how do i set the vfd parameters on a danfoss fc202,refuse,,
+what is the grundfos cr10 flow at 50 metres head,refuse,,
+how do i grease the bearings on a cooling tower fan,refuse,,
+what is the correct chain tension on the scraper conveyor,refuse,,
+how do i replace the brake pads on the eot crane,refuse,,
+what is the max load for the forklift at 600 mm load centre,refuse,,
+how do i test a refrigerant leak on the chiller,refuse,,
+what is the pressure switch setting on the air receiver,refuse,,
+how do i change the filter element on the screw compressor,refuse,,
+what is the gear oil grade for the helical gearbox on the conveyor drive,refuse,,
+how do i adjust the backlash on the reduction gearbox,refuse,,
+what is the belt tension for the v belt drive on the blower,refuse,,
+how do i clean the magnet filter in the hydraulic tank,refuse,,
+what is the spare parts list for the diesel fire pump,refuse,,
+how long is the warranty on a replacement bearing,refuse,,
+can i extend the warranty past the first year,refuse,,
+what is the cost of a service contract for the pump station,refuse,,
+how much does it cost to send a technician out,refuse,,
+what is the part number for the suction pressure sensor,refuse,,
+how do i clear the fault log on the hydrovar drive,refuse,,
+which atex certificate number should my motor have for zone 1 gas,refuse,,
+how do i get a duplicate nameplate made for the motor,refuse,,
+what is the delivery time for a 10sv pump,refuse,,
+how do i run the pump station on a diesel generator instead of mains,refuse,,
+what size diesel generator do i need to start this pump station,refuse,,
+what is the maximum flow of the 33sv pump at 60 hz,refuse,,
+how do i check the bearing clearance with plastigauge,refuse,,
+what is the tightening torque for the impeller nut,refuse,,
+how do i balance the impeller after trimming it,refuse,,
+how do i measure the sound level of the pump station against the site limit,refuse,,

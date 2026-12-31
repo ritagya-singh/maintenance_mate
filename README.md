@@ -6,9 +6,11 @@ retrieval over page-level chunks of the manuals, an answer assembled only from r
 and a measurement of how often the right page is retrieved and how well the system knows when it has
 no evidence.
 
-The service runs today. The numbers in the results tables are placeholders until you run the harness
-on your own manuals. The only measured results in this README are in Appendix A, and they were
-produced on the three synthetic sample manuals that ship with the repository, not on real ones.
+The service runs today over four real manufacturer manuals. Section 6 reports what it actually
+measures on them, from a 150-question labelled set: the right page is retrieved first for 65 percent
+of answerable questions, every claim traces to the passage it cites, and the system answers 56 percent
+of the questions it should refuse. That last number is the honest headline. Appendix A is a separate
+smoke test on three small synthetic manuals, kept so a clean clone can run without the real corpus.
 
 ---
 
@@ -197,26 +199,33 @@ default, and it never changes the deterministic numbers.
 
 ## 5. Experimental setup
 
-* **Corpus.** `backend/data/manuals/` is what the service serves. **The three sample manuals are
-  synthetic documents written for this project**, not manufacturer procedures: a reciprocating air
-  compressor (`MAN-CMP-01`), a centrifugal process pump (`MAN-PMP-02`) and a helical gearbox
-  (`MAN-GBX-03`). They exist so a clean clone starts, tests and evaluates without private data. Real
-  manuals go in the same folder; `backend/data/manuals/README.md` gives the format. The same three
-  samples are pinned in `backend/eval/fixtures/manuals/`, and the test suite and the run in Appendix A
-  read that copy, so both stay reproducible after you replace the samples with real manuals.
-* **Questions.** `backend/eval/labels.csv`, 38 questions: 25 answer rows with the document and page
-  that answer them, 13 refuse rows. Refuse rows are drawn from a neighbouring domain (a price, a
-  warranty, a different machine) rather than obviously unrelated topics, because obviously unrelated
-  questions make the abstention score look far better than it is. Schema and rules:
-  `eval/make_label_set.py`.
+* **Corpus.** `backend/data/manuals/` holds the four manuals this project actually serves, and they
+  are real manufacturer documents: a Technoforce pump station with a Hydrovar drive
+  (`10-001-247_5_en.us_2019-03_iom_technoforce.pdf`), a ContiTech conveyor belt installation and
+  troubleshooting guide, a manual for induction motors and generators, and a WEG manual for electric
+  motors in explosive atmospheres. Together they are 296 pages and 1249 chunks. The three small
+  synthetic manuals (`MAN-CMP-01`, `MAN-PMP-02`, `MAN-GBX-03`) are no longer served; a pinned copy of
+  them stays in `backend/eval/fixtures/manuals/` so the test suite and the smoke test in Appendix A
+  stay reproducible without depending on the real corpus.
+* **Questions.** `backend/eval/labels.csv`, 150 questions: 100 `answer` rows naming the document and
+  page that answer them, and 50 `refuse` rows. The refuse rows are near-misses from the same world, not
+  unrelated topics: other machine types, spare part numbers, prices and lead times, warranty terms, and
+  procedures these manuals never describe. Obviously unrelated questions would make the abstention
+  score look far better than it is. Schema and rules: `eval/make_label_set.py`.
+* **How the set was built.** Written against the manuals before any retrieval was run, and frozen
+  before the first evaluation, so no question was edited after seeing how it scored. The wording is
+  plain technician phrasing rather than sentences lifted from the manuals, because copied sentences
+  inflate keyword retrieval. It was written by an assistant reading the manuals, not by a technician
+  working blind, which is a real caveat and is listed in section 8.
 * **Split.** Calibration and test halves, stratified by `answer`/`refuse`, fixed seed
   (`--calib-frac 0.5 --seed 0`), so a run is repeatable.
 * **Compute.** CPU only, no GPU, no LLM call. The dense baseline embeds the corpus once per run.
 
 ## 6. Results
 
-Fill these tables from your own run. Every cell is a placeholder until you do. Do not paste a number
-you did not produce, and do not paste a number from Appendix A: that run used the synthetic corpus.
+Produced on the corpus described in section 5: four manuals, 1249 chunks, 150 questions split into 75
+calibration and 75 test rows. Both tables come from the commands printed above them. A difference of
+one question is noise at this size; read counts, not just percentages.
 
 ### 6.1 Retrieval and abstention
 
@@ -230,14 +239,29 @@ It prints the table and writes `results.csv` and `per_question.csv`.
 
 | system | R@1 | R@3 | R@5 | MRR | AUROC | AURC | risk@80% | t* | cov | risk |
 |--------|-----|-----|-----|-----|-------|------|----------|----|-----|------|
-| bm25    | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ |
-| dense   | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ |
-| hybrid  | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ |
-| mm_bm25 | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ | __.___ |
+| bm25    | 0.610 | 0.830 | 0.850 | 0.718 | 0.815 | 0.378 | 0.492 | 26.99 | 0.09 | 0.286 |
+| dense   | 0.540 | 0.700 | 0.770 | 0.638 | 0.862 | 0.432 | 0.567 | 0.763 | 0.07 | 0.000 |
+| hybrid  | 0.640 | 0.810 | 0.820 | 0.726 | 0.794 | 0.499 | 0.483 | 26.26 | 0.16 | 0.250 |
+| mm_bm25 | 0.650 | 0.850 | 0.880 | 0.757 | 0.803 | 0.360 | 0.483 | n/a | 0.00 | n/a |
 
-*R@k and MRR are over answer rows. AUROC is over all rows, positive class = answerable. AURC is the
-area under the risk-coverage curve; lower is better. t* is fitted on the calibration half; cov and risk
-are measured on the test half at that threshold.*
+*R@k and MRR are over the 100 answer rows. AUROC is over all 150 rows, positive class = answerable.
+AURC is the area under the risk-coverage curve; lower is better. t* is fitted on the calibration half;
+cov and risk are measured on the test half at that threshold.*
+
+Two things to read carefully here.
+
+**Ranking works.** The deployed system, `mm_bm25`, beats plain BM25 on every ranking metric (recall@1
+0.650 against 0.610, recall@5 0.880 against 0.850, MRR 0.757 against 0.718), which is the whole point
+of keeping the baselines. The dense baseline is worse than both on recall, which is worth saying
+plainly: for this corpus, lexical retrieval with synonym expansion is the right choice, and the
+embeddings do not pay for themselves.
+
+**Abstention does not.** At a 10 percent risk target, the best any system manages is 16 percent
+coverage at a 25 percent error rate (`hybrid`), and plain BM25 covers 9 percent at 29 percent error.
+For the deployed system the calibration half yields no threshold that meets the budget at all, so `t*`
+is undefined and coverage is zero. That is not a missing number; it is the result. A top-1 retrieval
+score is a poor abstention signal on this corpus, and it is the same weakness the answer-level
+evaluation reports as a 56 percent overclaim rate.
 
 ### 6.2 Answer level
 
@@ -249,21 +273,19 @@ python eval/answer_eval.py --docs data/manuals --labels eval/labels.csv
 
 | metric | value | what it means |
 |--------|-------|---------------|
-| answer accuracy | __% (__/__) | right page, every claim traceable, did not refuse |
-| page correct | __% (__/__) | a cited source is the labelled page |
-| citation support | __% (__/__) | share of answer items that are verbatim in the chunk they cite |
-| unsupported claims | __ | claims that failed the check, printed by the script |
-| covers gold page | __% | answer mentions at least half the gold page's content words |
-| refusal rate | __% (__/__) | unanswerable questions correctly refused |
-| overclaim rate | __% (__/__) | unanswerable questions answered anyway |
+| answer accuracy | 87% (87/100) | right page, every claim traceable, did not refuse |
+| page correct | 87% (87/100) | a cited source is the labelled page |
+| citation support | 100% (612/612) | share of answer items that are verbatim in the chunk they cite |
+| unsupported claims | 0 | claims that failed the check, printed by the script |
+| covers gold page | 55% | answer mentions at least half the gold page's content words |
+| refusal rate | 44% (22/50) | unanswerable questions correctly refused |
+| overclaim rate | 56% (28/50) | unanswerable questions answered anyway |
 
-Numbers to state in the text once the tables are filled:
-
-* the size of the corpus (manuals, chunks) and of the question set (answer rows, refuse rows);
-* which system won on recall, and by how many questions as well as by how many points;
-* whether the AUROC is high enough for the score to be usable as an abstention signal at all;
-* whether the transferred threshold held its risk budget on the test half, and if not, by how much;
-* whether every claim traced to its citation, and which items did not.
+**The headline result is the overclaim rate.** Retrieval works: the right page is found first for
+two thirds of questions and in the top five for nine in ten. Citation support is total, so the system
+never asserts something the retrieved text does not say. But it answers 56 percent of the questions it
+should refuse, and one answerable question was refused. The system knows how to find evidence; it does
+not know when it has none.
 
 ## 7. Error analysis
 
@@ -300,14 +322,18 @@ Two or three examples quoted with their `doc page` citations are worth more than
 
 ## 8. Limitations
 
-1. **The manuals in this repository are synthetic.** They were written to exercise the parser and the
-   evaluation, not to describe real equipment, and results on them say nothing about performance on
-   real manuals. This is the biggest limitation and the first thing a reader should discount.
-2. **The question set is small.** With 25 answer rows, one question moves recall by four points and
-   the confidence interval on every number in the table is wide. Report counts (15 of 25) next to
-   percentages, and treat a difference smaller than a couple of questions as noise.
+1. **The system does not know when to stop.** On 50 unanswerable questions it answered 28 of them,
+   a 56 percent overclaim rate. This is the largest weakness in the project and the first thing a
+   reader should discount. Retrieval quality is not the bottleneck; the abstention policy is.
+2. **The question set was written by someone who had read the manuals.** It was written before any
+   retrieval ran and frozen before the first evaluation, so nothing is tuned to the results, but a
+   writer who has read the corpus reuses some of its vocabulary. A set written by technicians working
+   blind would score lower on keyword retrieval. The 150 rows are also small: one question moves
+   recall@1 by one point and the intervals are wide.
 3. **Page granularity is coarse.** A page that contains the answer plus four other sections counts as
    a hit, so recall@1 at page level overstates how much of the answer the technician actually sees.
+   Mean evidence recall is 0.555, which is the more honest number for how much of the gold page the
+   retrieved chunk actually covers.
 4. **One score, one threshold.** The abstention score is the retriever's top-1 score. It is not
    calibrated, it is not comparable across retrievers, and it says nothing about whether the passages
    it did retrieve contain the answer. A supervised calibrator in the style of Kamath et al. is the
@@ -405,11 +431,13 @@ Google to improve its products, so do not send confidential documents.
 
 ## 11. What is real and what is simulated
 
-* The three manuals, the machines and the repair history are **sample data written for this project**,
-  not real procedures. Do not use them to maintain real equipment. Machine status is simulated and the
-  UI says so.
+* The four manuals are real manufacturer documents, redistributed here as sample data. They remain
+  copyright their publishers; check before mirroring this repository anywhere public.
+* The machines, their status and the repair history are **simulated sample data**, not live
+  telemetry. Do not use them to maintain real equipment. The UI says so.
 * There is no telemetry integration.
-* The evaluation harness is real: it measures whatever manuals and question set you point it at.
+* The evaluation harness and the 150-question label set are real: they measure the corpus and the
+  question set you point them at, and the numbers in section 6 come from one run of it.
 
 ## 12. Not built (deliberately)
 
@@ -421,25 +449,27 @@ The evaluation itself is built: `eval/run_eval.py` measures retrieval and absten
 ## 13. The earlier 67 percent claim is withdrawn
 
 An earlier version of this README, and the CV built from it, claimed a 67 percent hit-rate@5 over 42
-queries with 7 of 7 refusals. That number cannot be reproduced from this repository: the manuals it
-was measured on were never committed, and the shipped question file had 8 rows. It is replaced by the
-38-question labelled set in `backend/eval/labels.csv` and by the command in section 6.1, which produces
-the number. Until you run that command on the manuals you actually used, there is no hit-rate to
-quote. When you have it, use `HIT_RATE_AT_5 = __%` from your own `results.csv`.
+queries with 7 of 7 refusals. That number could not be reproduced: the manuals it was measured on were
+never committed, and the shipped question file had 8 rows.
 
----
+It has been replaced, not corrected. The claim in this README now comes from the 150-question labelled
+set in `backend/eval/labels.csv` and the command in section 6.1, and it is recall@1 0.650, recall@5
+0.880 and MRR 0.757 on 100 answerable questions, with a 44 percent correct refusal and a 56 percent
+overclaim rate on 50 unanswerable ones. The old figure is not quoted anywhere, because there is no
+evidence it was ever true.
 
 ## Appendix A. Real run on the synthetic corpus that ships with the repo
 
 Everything below was produced by the commands named, in a fresh clone of
 `github.com/ritagya-singh/maintenance_mate` with this package applied, on Python 3.10, CPU only, no API
-key. The commands read `eval/fixtures/manuals`, the pinned copy of the three samples, so this run
-reproduces whatever real manuals you keep in `data/manuals`. It describes **the synthetic corpus only**
-and must not be quoted as a result for real manuals.
+key. The commands read `eval/fixtures/manuals` and `eval/fixtures/labels.csv`, the pinned copies of the
+three samples and their 38 questions, so this run keeps working after the label file in section 6 is
+replaced. It describes **the synthetic corpus only** and must not be quoted as a result for real
+manuals.
 
 Corpus: 3 manuals, 59 chunks. Questions: 38 (25 answer, 13 refuse).
 
-`python eval/run_eval.py --docs eval/fixtures/manuals --labels eval/labels.csv`
+`python eval/run_eval.py --docs eval/fixtures/manuals --labels eval/fixtures/labels.csv`
 
 ```
 documents 3 | chunks 59 | questions 38 (calibration 18, test 20) | target risk 0.10
@@ -452,7 +482,7 @@ hybrid      0.800     0.960     1.000     0.881     0.912     0.287     0.355   
 mm_bm25     0.800     0.920     1.000     0.858     0.972     0.170     0.355     5.922      0.60     0.250
 ```
 
-`python eval/answer_eval.py --docs eval/fixtures/manuals --labels eval/labels.csv`
+`python eval/answer_eval.py --docs eval/fixtures/manuals --labels eval/fixtures/labels.csv`
 
 ```
 answer accuracy      92%  (right page + every claim traceable, over 25 answer rows)
@@ -464,7 +494,7 @@ overclaim rate       8%  (answered anyway)
 refused answerable   2
 ```
 
-`python eval/error_analysis.py --per-question per_question.csv --labels eval/labels.csv --docs eval/fixtures/manuals`
+`python eval/error_analysis.py --per-question per_question.csv --labels eval/fixtures/labels.csv --docs eval/fixtures/manuals`
 
 ```
 bm25: 38 questions, 28 correct, 10 misses

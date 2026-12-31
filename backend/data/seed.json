@@ -1,19 +1,160 @@
 {
-  "_note": "SIMULATED sample data for demonstration. Statuses below are NOT live telemetry. The machines point at the three synthetic sample manuals in data/manuals/.",
+  "_note": "SIMULATED sample data for demonstration. Statuses below are NOT live telemetry. The manuals field names the documents in data/manuals/ that cover each machine; it is empty where the shipped manuals do not cover that machine type.",
   "machines": [
-    {"id":"M-21","name":"Packing Line Compressor","asset_id":"AST-0021","category":"Compressors","location":"Packing Line 2","status":"attention","last_maintenance":"2026-09-02","manuals":["MAN-CMP-01"],
-     "open_issues":["Reported running hotter than usual on 20 Oct"],"work_orders":[{"id":"WO-1182","title":"Inspect intercooler fins","state":"Open"}]},
-    {"id":"M-22","name":"Utilities Process Pump","asset_id":"AST-0022","category":"Pumps","location":"Utilities Bay","status":"alert","last_maintenance":"2026-08-14","manuals":["MAN-PMP-02"],
-     "open_issues":["Seal dripping product onto the floor","Flow reading erratic at high load"],"work_orders":[{"id":"WO-1190","title":"Replace mechanical seal","state":"Open"}]},
-    {"id":"M-23","name":"Press Shop Gearbox","asset_id":"AST-0023","category":"Gearboxes","location":"Press Shop","status":"attention","last_maintenance":"2026-09-25","manuals":["MAN-GBX-03"],
-     "open_issues":["Oil sump temperature higher than last week"],"work_orders":[]},
-    {"id":"M-24","name":"Standby Process Pump","asset_id":"AST-0024","category":"Pumps","location":"Utilities Bay","status":"normal","last_maintenance":"2026-10-05","manuals":["MAN-PMP-02"],
-     "open_issues":[],"work_orders":[]}
+    {
+      "id": "M-21",
+      "name": "Packing Line Compressor",
+      "asset_id": "AST-0021",
+      "category": "Compressors",
+      "location": "Packing Line 2",
+      "status": "attention",
+      "last_maintenance": "2026-09-02",
+      "manuals": [],
+      "open_issues": [
+        "Reported running hotter than usual on 20 Oct"
+      ],
+      "work_orders": [
+        {
+          "id": "WO-1182",
+          "title": "Inspect intercooler fins",
+          "state": "Open"
+        }
+      ]
+    },
+    {
+      "id": "M-22",
+      "name": "Utilities Process Pump",
+      "asset_id": "AST-0022",
+      "category": "Pumps",
+      "location": "Utilities Bay",
+      "status": "alert",
+      "last_maintenance": "2026-08-14",
+      "manuals": [
+        "10-001-247_5_EN.US_2019-03_IOM_TECHNOFOR"
+      ],
+      "open_issues": [
+        "Seal dripping product onto the floor",
+        "Flow reading erratic at high load"
+      ],
+      "work_orders": [
+        {
+          "id": "WO-1190",
+          "title": "Replace mechanical seal",
+          "state": "Open"
+        }
+      ]
+    },
+    {
+      "id": "M-23",
+      "name": "Press Shop Gearbox",
+      "asset_id": "AST-0023",
+      "category": "Gearboxes",
+      "location": "Press Shop",
+      "status": "attention",
+      "last_maintenance": "2026-09-25",
+      "manuals": [],
+      "open_issues": [
+        "Oil sump temperature higher than last week"
+      ],
+      "work_orders": []
+    },
+    {
+      "id": "M-24",
+      "name": "Standby Process Pump",
+      "asset_id": "AST-0024",
+      "category": "Pumps",
+      "location": "Utilities Bay",
+      "status": "normal",
+      "last_maintenance": "2026-10-05",
+      "manuals": [
+        "10-001-247_5_EN.US_2019-03_IOM_TECHNOFOR"
+      ],
+      "open_issues": [],
+      "work_orders": []
+    },
+    {
+      "id": "M-04",
+      "name": "Packing Line Motor",
+      "asset_id": "AST-0004",
+      "category": "Motors",
+      "location": "Packing Line 2",
+      "status": "attention",
+      "last_maintenance": "2026-09-02",
+      "manuals": [
+        "MANUAL FOR INDUCTION MOTORS AND GENERATO",
+        "WEG-INSTALLATION-OPERATION-AND-MAINTENAN"
+      ],
+      "open_issues": [
+        "Reported running hotter than usual on 20 Oct"
+      ],
+      "work_orders": [
+        {
+          "id": "WO-1182",
+          "title": "Inspect cooling fan cover",
+          "state": "Open"
+        }
+      ]
+    },
+    {
+      "id": "M-07",
+      "name": "Main Belt Conveyor",
+      "asset_id": "AST-0007",
+      "category": "Conveyors",
+      "location": "Dispatch Hall",
+      "status": "alert",
+      "last_maintenance": "2026-08-14",
+      "manuals": [
+        "CONTITECH_CONVEYOR_BELT_INSTALLATION_MAN"
+      ],
+      "open_issues": [
+        "Stops several times per shift",
+        "Operator reports belt drifting left"
+      ],
+      "work_orders": [
+        {
+          "id": "WO-1190",
+          "title": "Check idler rollers",
+          "state": "Open"
+        }
+      ]
+    }
   ],
   "incidents": [
-    {"id":"INC-2031","machine_id":"M-21","date":"2026-03-11","title":"Compressor discharge temperature high after dusty week","summary":"Discharge temperature rose above 110 C. Intercooler fins found packed with dust and oil film. Fins cleaned, temperature returned to normal.","resolution":"Cleaned intercooler and aftercooler fins","manual_id":"MAN-CMP-01"},
-    {"id":"INC-1977","machine_id":"M-24","date":"2025-12-02","title":"Vibration and rumbling noise at pump bearing housing","summary":"Rumbling noise with vibration. Drive-end bearing found worn. Bearing replaced and alignment rechecked.","resolution":"Replaced drive-end bearing","manual_id":"MAN-PMP-02"},
-    {"id":"INC-2044","machine_id":"M-22","date":"2026-05-19","title":"Pump kept losing suction","summary":"Repeated cavitation at high flow. Suction strainer partly blocked. Strainer cleaned and NPSH margin confirmed.","resolution":"Cleaned suction strainer","manual_id":"MAN-PMP-02"},
-    {"id":"INC-2058","machine_id":"M-23","date":"2026-06-30","title":"Gearbox oil sump running hot","summary":"Sump temperature rose to 82 C. Oil level low and oil darkened. Oil changed and breather cleaned, temperature recovered.","resolution":"Changed oil and cleaned breather","manual_id":"MAN-GBX-03"}
+    {
+      "id": "INC-2031",
+      "machine_id": "M-21",
+      "date": "2026-03-11",
+      "title": "Compressor discharge temperature high after dusty week",
+      "summary": "Discharge temperature rose above 110 C. Intercooler fins found packed with dust and oil film. Fins cleaned, temperature returned to normal.",
+      "resolution": "Cleaned intercooler and aftercooler fins",
+      "manual_id": "MAN-CMP-01"
+    },
+    {
+      "id": "INC-1977",
+      "machine_id": "M-24",
+      "date": "2025-12-02",
+      "title": "Vibration and rumbling noise at pump bearing housing",
+      "summary": "Rumbling noise with vibration. Drive-end bearing found worn. Bearing replaced and alignment rechecked.",
+      "resolution": "Replaced drive-end bearing",
+      "manual_id": "MAN-PMP-02"
+    },
+    {
+      "id": "INC-2044",
+      "machine_id": "M-22",
+      "date": "2026-05-19",
+      "title": "Pump kept losing suction",
+      "summary": "Repeated cavitation at high flow. Suction strainer partly blocked. Strainer cleaned and NPSH margin confirmed.",
+      "resolution": "Cleaned suction strainer",
+      "manual_id": "MAN-PMP-02"
+    },
+    {
+      "id": "INC-2058",
+      "machine_id": "M-23",
+      "date": "2026-06-30",
+      "title": "Gearbox oil sump running hot",
+      "summary": "Sump temperature rose to 82 C. Oil level low and oil darkened. Oil changed and breather cleaned, temperature recovered.",
+      "resolution": "Changed oil and cleaned breather",
+      "manual_id": "MAN-GBX-03"
+    }
   ]
 }
